@@ -1,0 +1,75 @@
+[20-Feb-2026 17:31:41 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 25
+[20-Feb-2026 17:31:41 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 26
+[20-Feb-2026 17:31:41 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 27
+[20-Feb-2026 17:31:41 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 28
+[20-Feb-2026 17:31:41 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 29
+[20-Feb-2026 17:34:16 Europe/Berlin] PHP Parse error:  syntax error, unexpected token "private" in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 28
+[20-Feb-2026 17:34:27 Europe/Berlin] PHP Parse error:  syntax error, unexpected token "private" in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 28
+[20-Feb-2026 17:34:41 Europe/Berlin] PHP Parse error:  syntax error, unexpected token "private" in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 28
+[20-Feb-2026 17:35:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 25
+[20-Feb-2026 17:35:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 26
+[20-Feb-2026 17:35:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 27
+[20-Feb-2026 17:35:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 28
+[20-Feb-2026 17:35:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\SessionManager.php on line 29
+[20-Feb-2026 17:47:14 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[20-Feb-2026 17:03:48 UTC] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php:108
+Stack trace:
+#0 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php(108): mysqli_stmt->bind_param('iisssd', 1, 1, '2026-02-20', '2029-02-21', 3500.0)
+#1 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\actions\allocate_room.php(60): Database->execute('INSERT INTO roo...', Array, 'iisssd')
+#2 {main}
+  thrown in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 108
+[20-Feb-2026 17:04:34 UTC] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php:114
+Stack trace:
+#0 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php(114): mysqli_stmt->bind_param('iisssd', 1, 1, '2026-02-20', '2029-02-21', 3500.0)
+#1 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\actions\allocate_room.php(60): Database->execute('INSERT INTO roo...', Array, 'iisssd')
+#2 {main}
+  thrown in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 114
+[20-Feb-2026 17:04:38 UTC] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php:114
+Stack trace:
+#0 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php(114): mysqli_stmt->bind_param('iisssd', 1, 1, '2026-02-20', '2029-02-21', 3500.0)
+#1 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\actions\allocate_room.php(60): Database->execute('INSERT INTO roo...', Array, 'iisssd')
+#2 {main}
+  thrown in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 114
+[20-Feb-2026 17:05:03 UTC] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php:114
+Stack trace:
+#0 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php(114): mysqli_stmt->bind_param('iisssd', 1, 1, '2026-02-20', '2029-03-20', 3500.0)
+#1 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\actions\allocate_room.php(60): Database->execute('INSERT INTO roo...', Array, 'iisssd')
+#2 {main}
+  thrown in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 114
+[22-Mar-2026 15:25:27 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 15:25:33 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 15:25:33 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 15:26:36 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 15:26:36 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 15:26:36 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 15:26:45 UTC] Database Error: Table 'hostel_management.complaints' doesn't exist
+[22-Mar-2026 16:41:02 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 15:41:03 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php:144
+Stack trace:
+#0 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php(201): Database->query('SELECT\n        ...', Array, 'ss')
+#1 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\actions\login_process.php(38): Database->getRow('SELECT\n        ...', Array, 'ss')
+#2 {main}
+  thrown in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 144
+[22-Mar-2026 16:41:57 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 15:41:57 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php:144
+Stack trace:
+#0 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php(201): Database->query('SELECT\n        ...', Array, 'ss')
+#1 D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\actions\login_process.php(38): Database->getRow('SELECT\n        ...', Array, 'ss')
+#2 {main}
+  thrown in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 144
+[22-Mar-2026 16:43:24 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 15:43:24 UTC] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:43:28 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:45:25 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:45:34 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:46:58 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:47:31 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 15:47:31 UTC] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:47:35 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 16:59:55 Europe/Berlin] PHP Warning:  mysqli::__construct(): Error while reading greeting packet. PID=2924 in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 56
+[22-Mar-2026 16:59:55 Europe/Berlin] PHP Warning:  mysqli::__construct(): Error while reading greeting packet. PID=2924 in D:\XAMPP\htdocs\SOFTWARE\hostel-management-system\config\Database.php on line 56
+[22-Mar-2026 16:59:55 Europe/Berlin] Database Error: MySQL server has gone away
+[22-Mar-2026 16:59:55 Europe/Berlin] Database Error: MySQL server has gone away
+[22-Mar-2026 16:59:59 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 17:00:03 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[22-Mar-2026 17:00:12 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
