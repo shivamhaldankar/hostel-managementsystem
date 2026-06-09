@@ -73,3 +73,64 @@ Stack trace:
 [22-Mar-2026 16:59:59 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
 [22-Mar-2026 17:00:03 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
 [22-Mar-2026 17:00:12 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[30-Mar-2026 15:25:08 UTC] Database Error: Unknown column 'password_changed' in 'field list'
+[30-Mar-2026 15:25:21 UTC] Database Error: Unknown column 'password_changed' in 'field list'
+[30-Mar-2026 15:25:36 UTC] Database Error: Unknown column 'password_changed' in 'field list'
+[30-Mar-2026 15:25:52 UTC] Database Error: Unknown column 'password_changed' in 'field list'
+[30-Mar-2026 15:26:01 UTC] Database Error: Unknown column 'password_changed' in 'field list'
+[05-Apr-2026 15:27:08 UTC] Database Error: Cannot add or update a child row: a foreign key constraint fails (`hostel_management`.`audit_logs`, CONSTRAINT `audit_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL)
+[19-May-2026 05:23:54 UTC] Database Error: Cannot add or update a child row: a foreign key constraint fails (`hostel_management`.`audit_logs`, CONSTRAINT `audit_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL)
+[01-Jun-2026 03:25:07 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:07 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:07 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:07 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:25:19 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:19 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:19 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:19 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:25:33 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:33 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:25:51 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:25:55 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:25:55 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:26:13 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:13 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:26:23 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:23 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 03:26:28 Europe/Berlin] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it
+[01-Jun-2026 01:26:28 UTC] Database Error: No connection could be made because the target machine actively refused it

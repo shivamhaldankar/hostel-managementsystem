@@ -9,7 +9,7 @@ require_once '../config/config.php';
 $page_title = 'Dashboard';
 
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
@@ -329,56 +329,65 @@ include '../includes/header.php';
         <div class="card-body">
             <div class="dashboard-actions">
                 <?php if ($session->hasRole('admin')): ?>
-                    <a href="students.php" class="quick-link">
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('students.php')); ?>" class="quick-link">
                         <i class="fas fa-users"></i>
                         <strong>Manage Students</strong>
                         <span>Add, edit, and review student records.</span>
                     </a>
 
-                    <a href="rooms.php" class="quick-link">
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('rooms.php')); ?>" class="quick-link">
                         <i class="fas fa-door-open"></i>
                         <strong>Manage Rooms</strong>
                         <span>Update room inventory and availability.</span>
                     </a>
 
-                    <a href="allocations.php" class="quick-link">
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('allocations.php')); ?>" class="quick-link">
                         <i class="fas fa-clipboard-list"></i>
                         <strong>Room Allocations</strong>
                         <span>Assign residents and manage occupancy.</span>
                     </a>
 
-                    <a href="payments.php" class="quick-link">
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('payments.php')); ?>" class="quick-link">
                         <i class="fas fa-credit-card"></i>
                         <strong>Manage Payments</strong>
                         <span>Record payments and resolve pending dues.</span>
                     </a>
+
                 <?php endif; ?>
 
-                <a href="my-room.php" class="quick-link">
+                <?php if ($session->hasAnyRole(['admin', 'staff'])): ?>
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('reports.php')); ?>" class="quick-link">
+                        <i class="fas fa-file-alt"></i>
+                        <strong>Reports</strong>
+                        <span>Generate exports and review audit logs.</span>
+                    </a>
+                <?php endif; ?>
+
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('my-room.php')); ?>" class="quick-link">
                     <i class="fas fa-bed"></i>
                     <strong>My Room</strong>
                     <span>Check current room assignment and details.</span>
                 </a>
 
-                <a href="payments.php" class="quick-link">
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('payments.php')); ?>" class="quick-link">
                     <i class="fas fa-wallet"></i>
                     <strong><?php echo $is_student ? 'My Payments' : 'Payments'; ?></strong>
                     <span><?php echo $is_student ? 'Review payment history and upload proof.' : 'View collection records and account status.'; ?></span>
                 </a>
 
-                <a href="complaints.php" class="quick-link">
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('complaints.php')); ?>" class="quick-link">
                     <i class="fas fa-comment-dots"></i>
                     <strong><?php echo $is_student ? 'My Complaints' : 'Complaint Desk'; ?></strong>
                     <span><?php echo $is_student ? 'Submit and track complaint progress.' : 'Monitor open complaints and actions.'; ?></span>
                 </a>
 
-                <a href="room-change-requests.php" class="quick-link">
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('room-change-requests.php')); ?>" class="quick-link">
                     <i class="fas fa-exchange-alt"></i>
                     <strong><?php echo $is_student ? 'Room Change' : 'Room Change Desk'; ?></strong>
                     <span><?php echo $is_student ? 'Request room changes and review status.' : 'Review and process room transfer requests.'; ?></span>
                 </a>
 
-                <a href="profile.php" class="quick-link">
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('profile.php')); ?>" class="quick-link">
                     <i class="fas fa-user"></i>
                     <strong>My Profile</strong>
                     <span>View account information and session details.</span>

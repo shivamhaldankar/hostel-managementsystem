@@ -7,11 +7,13 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('student')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     if (empty($_POST['reason'])) {
         throw new Exception('Reason is required');
     }
@@ -63,11 +65,11 @@ try {
         throw new Exception('Failed to submit room change request');
     }
 
-    header('Location: ../pages/room-change-requests.php?success=Room change request submitted successfully');
+    header('Location: ' . buildPortalUrl('../pages/room-change-requests.php', ['success' => 'Room change request submitted successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/room-change-requests.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/room-change-requests.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

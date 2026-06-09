@@ -6,12 +6,14 @@
 
 require_once '../config/config.php';
 
-if (!$session->validateSession() || $session->hasRole('student')) {
-    header('Location: ../pages/login.php');
+if (!$session->validateSession() || !$session->hasAnyRole(['admin', 'staff'])) {
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     if (empty($_POST['request_id']) || empty($_POST['status'])) {
         throw new Exception('Request and status are required');
     }
@@ -54,11 +56,11 @@ try {
         throw new Exception('Failed to update room change request');
     }
 
-    header('Location: ../pages/room-change-requests.php?success=Room change request updated successfully');
+    header('Location: ' . buildPortalUrl('../pages/room-change-requests.php', ['success' => 'Room change request updated successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/room-change-requests.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/room-change-requests.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

@@ -8,11 +8,13 @@ require_once '../config/config.php';
 
 // Check authentication
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     // Validate required fields
     $required_fields = ['room_number', 'floor_number', 'room_type', 'capacity', 'rent_amount'];
     
@@ -85,12 +87,12 @@ try {
     );
     
     // Redirect with success
-    header('Location: ../pages/rooms.php?success=Room created successfully');
+    header('Location: ' . buildPortalUrl('../pages/rooms.php', ['success' => 'Room created successfully']));
     exit;
     
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/rooms.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/rooms.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

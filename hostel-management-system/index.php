@@ -1,18 +1,16 @@
 <?php
 /**
  * Index/Entry Point for Hostel Management System
- * Redirects authenticated users to dashboard and everyone else to student login
+ * Redirects authenticated users to the current portal dashboard and guests to the current portal login.
  */
 
-session_start();
+require_once __DIR__ . '/config/config.php';
 
-// Check if user is already authenticated
-if (isset($_SESSION['user_id'])) {
-    header('Location: /SOFTWARE/hostel-management-system/pages/dashboard.php');
+if ($session->validateSession()) {
+    header('Location: ' . buildPortalUrl(APP_BASE_URL . '/pages/dashboard.php'));
     exit;
 }
 
-// Redirect to student sign in by default
-header('Location: /SOFTWARE/hostel-management-system/pages/student-login.php');
+header('Location: ' . buildPortalUrl(APP_BASE_URL . '/pages/' . portalLoginPage()));
 exit;
 ?>

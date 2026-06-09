@@ -7,7 +7,7 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('student')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 

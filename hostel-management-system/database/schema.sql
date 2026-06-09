@@ -93,6 +93,8 @@ CREATE TABLE IF NOT EXISTS room_allocations (
     INDEX idx_room_id (room_id),
     INDEX idx_student_id (student_id),
     INDEX idx_status (allocation_status),
+    INDEX idx_student_status (student_id, allocation_status),
+    INDEX idx_room_status (room_id, allocation_status),
     UNIQUE KEY unique_active_allocation (room_id, student_id, allocation_status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -150,7 +152,9 @@ CREATE TABLE IF NOT EXISTS complaints (
     INDEX idx_priority (priority),
     INDEX idx_requested_by (requested_by),
     INDEX idx_requested_by_student_id (requested_by_student_id),
-    INDEX idx_requested_by_type (requested_by_type)
+    INDEX idx_requested_by_type (requested_by_type),
+    INDEX idx_created_at (created_at),
+    INDEX idx_student_status_created (student_id, status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
@@ -173,7 +177,9 @@ CREATE TABLE IF NOT EXISTS payments (
     FOREIGN KEY (allocation_id) REFERENCES room_allocations(allocation_id) ON DELETE RESTRICT,
     INDEX idx_allocation_id (allocation_id),
     INDEX idx_status (payment_status),
-    INDEX idx_payment_date (payment_date)
+    INDEX idx_payment_date (payment_date),
+    INDEX idx_status_payment_date (payment_status, payment_date),
+    INDEX idx_allocation_payment_date (allocation_id, payment_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
@@ -198,7 +204,9 @@ CREATE TABLE IF NOT EXISTS room_change_requests (
     INDEX idx_student_id (student_id),
     INDEX idx_current_room_id (current_room_id),
     INDEX idx_status (status),
-    INDEX idx_reviewed_by (reviewed_by)
+    INDEX idx_reviewed_by (reviewed_by),
+    INDEX idx_created_at (created_at),
+    INDEX idx_student_status_created (student_id, status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
@@ -218,7 +226,8 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE SET NULL,
     INDEX idx_user_id (user_id),
     INDEX idx_created_at (created_at),
-    INDEX idx_entity (entity_type, entity_id)
+    INDEX idx_entity (entity_type, entity_id),
+    INDEX idx_action_created (action, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================

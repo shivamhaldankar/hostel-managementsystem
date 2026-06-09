@@ -7,10 +7,10 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('student')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
-header('Location: ../pages/payments.php?error=' . urlencode('Students can only view payment history. Please contact hostel staff/admin to record a payment.'));
+header('Location: ' . buildPortalUrl('../pages/payments.php', ['error' => 'Students can only view payment history. Please contact hostel staff/admin to record a payment.']));
 exit;
 ?>

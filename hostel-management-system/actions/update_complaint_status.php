@@ -7,11 +7,13 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     if (empty($_POST['complaint_id']) || empty($_POST['status']) || empty($_POST['priority'])) {
         throw new Exception('Complaint, status, and priority are required');
     }
@@ -85,11 +87,11 @@ try {
         ]
     );
 
-    header('Location: ../pages/complaints.php?success=Complaint updated successfully');
+    header('Location: ' . buildPortalUrl('../pages/complaints.php', ['success' => 'Complaint updated successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/complaints.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/complaints.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

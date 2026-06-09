@@ -82,6 +82,7 @@ http://localhost/SOFTWARE/hostel-management-system/
 
 - Email: `admin@hostel.com`
 - Password: `Admin@123`
+- First login forces a password change before normal navigation resumes
 
 ### Students
 

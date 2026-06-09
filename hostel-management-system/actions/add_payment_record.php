@@ -6,12 +6,14 @@
 
 require_once '../config/config.php';
 
-if (!$session->validateSession() || $session->hasRole('student')) {
-    header('Location: ../pages/login.php');
+if (!$session->validateSession() || !$session->hasAnyRole(['admin', 'staff'])) {
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     $required_fields = ['allocation_id', 'payment_month', 'amount_paid', 'payment_method', 'payment_date', 'payment_status'];
 
     foreach ($required_fields as $field) {
@@ -124,11 +126,11 @@ try {
         throw new Exception('Failed to add payment history');
     }
 
-    header('Location: ../pages/payments.php?success=Payment history recorded successfully');
+    header('Location: ' . buildPortalUrl('../pages/payments.php', ['success' => 'Payment history recorded successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/payments.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/payments.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

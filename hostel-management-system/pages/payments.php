@@ -10,7 +10,7 @@ $page_title = 'Payments';
 $is_student = $session->hasRole('student');
 
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
@@ -198,6 +198,8 @@ include '../includes/header.php';
         <div class="card-header">Add Payment History</div>
         <div class="card-body">
             <form method="POST" action="../actions/add_payment_record.php" class="form" enctype="multipart/form-data">
+                <?php echo renderPortalField(); ?>
+                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                 <div class="row">
                     <div class="col">
                         <div class="form-group">
@@ -344,6 +346,8 @@ include '../includes/header.php';
                                 <?php if ($is_student): ?>
                                     <td>
                                         <form method="POST" action="../actions/upload_payment_proof.php" class="form" enctype="multipart/form-data">
+                                            <?php echo renderPortalField(); ?>
+                                            <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                                             <input type="hidden" name="payment_id" value="<?php echo (int)$payment['payment_id']; ?>">
                                             <div class="form-group mb-1">
                                                 <input type="text" name="transaction_reference" class="form-control" maxlength="50" placeholder="Reference (optional)">
@@ -358,6 +362,8 @@ include '../includes/header.php';
                                 <?php if (!$is_student): ?>
                                     <td>
                                         <form method="POST" action="../actions/update_payment_status.php" class="form">
+                                            <?php echo renderPortalField(); ?>
+                                            <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                                             <input type="hidden" name="payment_id" value="<?php echo (int)$payment['payment_id']; ?>">
                                             <div class="form-group mb-1">
                                                 <select name="payment_status" class="form-select" required>

@@ -6,8 +6,8 @@
 
 require_once '../config/config.php';
 
-if (isset($_SESSION['user_id'])) {
-    header('Location: dashboard.php');
+if ($session->validateSession()) {
+    header('Location: ' . buildPortalUrl('dashboard.php'));
     exit;
 }
 
@@ -55,7 +55,9 @@ $page_title = 'Student Sign In';
                     </div>
                 <?php endif; ?>
 
-                <form method="POST" action="../actions/login_process.php" class="login-form">
+                <form method="POST" action="../actions/student_login_process.php" class="login-form">
+                    <?php echo renderPortalField(); ?>
+                    <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                     <div class="form-group">
                         <label for="login">Email or Registration Number</label>
                         <input
@@ -88,8 +90,8 @@ $page_title = 'Student Sign In';
                 </form>
 
                 <div class="student-login-actions">
-                    <a href="login.php">Staff/Admin login</a>
-                    <a href="../index.php">Back to home</a>
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('login.php', ['portal' => 'admin'])); ?>">Staff/Admin login</a>
+                    <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('../index.php', ['portal' => 'student'])); ?>">Back to home</a>
                 </div>
             </div>
         </div>

@@ -10,7 +10,7 @@ $page_title = 'User Profile';
 
 // Check authentication
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
@@ -58,9 +58,21 @@ include '../includes/header.php';
                     <?php echo SecurityHelper::sanitizeOutput($_GET['success']); ?>
                 </div>
             <?php endif; ?>
+
+            <?php if (isset($_GET['error'])): ?>
+                <div class="alert alert-danger">
+                    <?php echo SecurityHelper::sanitizeOutput($_GET['error']); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!$is_student && $session->getPortalValue('force_password_change', false)): ?>
+                <div class="alert alert-warning">
+                    Your account is still using the default admin password. Update it now to continue using the system.
+                </div>
+            <?php endif; ?>
             
             <?php if (isset($error)): ?>
-                <div class="alert alert-danger"><?php echo $error; ?></div>
+                <div class="alert alert-danger"><?php echo SecurityHelper::sanitizeOutput($error); ?></div>
             <?php endif; ?>
             
             <div class="form-group">
@@ -103,9 +115,11 @@ include '../includes/header.php';
             <hr>
             
             <h3>Change Password</h3>
-            <p class="text-muted">Password update is not wired yet for <?php echo $is_student ? 'student' : 'staff'; ?> accounts.</p>
+            <p class="text-muted">Use your current password, then set a stronger replacement for your <?php echo $is_student ? 'student' : 'staff/admin'; ?> account.</p>
             
-            <form method="POST" action="#" class="mt-3">
+            <form method="POST" action="../actions/update_password.php" class="mt-3">
+                <?php echo renderPortalField(); ?>
+                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                 <div class="form-group">
                     <label>Current Password</label>
                     <input type="password" name="current_password" class="form-control" required>

@@ -10,12 +10,12 @@ $page_title = 'Students Management';
 
 // Check authentication and authorization
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
 if (!$session->hasRole('admin')) {
-    header('Location: dashboard.php?error=Unauthorized access');
+    header('Location: ' . buildPortalUrl('dashboard.php', ['error' => 'Unauthorized access']));
     exit;
 }
 
@@ -91,12 +91,14 @@ include '../includes/header.php';
                                     <a href="#editStudentModal<?php echo (int)$student['student_id']; ?>" class="btn btn-sm btn-primary" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    <a href="../actions/delete_student.php?id=<?php echo $student['student_id']; ?>" 
-                                       class="btn btn-sm btn-danger" 
-                                       onclick="return confirm('Are you sure?')" 
-                                       title="Delete">
-                                        <i class="fas fa-trash"></i>
-                                    </a>
+                                    <form method="POST" action="../actions/delete_student.php" class="d-inline" onsubmit="return confirm('Are you sure?')">
+                                        <?php echo renderPortalField(); ?>
+                                        <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
+                                        <input type="hidden" name="student_id" value="<?php echo (int)$student['student_id']; ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                             <?php endforeach; ?>
@@ -115,6 +117,8 @@ include '../includes/header.php';
                 <h2>Edit Student</h2>
 
                 <form method="POST" action="../actions/update_student.php" class="form">
+                    <?php echo renderPortalField(); ?>
+                    <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                     <input type="hidden" name="student_id" value="<?php echo (int)$student['student_id']; ?>">
 
                     <div class="form-group">
@@ -199,6 +203,8 @@ include '../includes/header.php';
             <h2>Add New Student</h2>
             
             <form method="POST" action="../actions/add_student.php" class="form">
+                <?php echo renderPortalField(); ?>
+                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                 <div class="form-group">
                     <label>Registration Number</label>
                     <input type="text" name="registration_number" class="form-control" required>

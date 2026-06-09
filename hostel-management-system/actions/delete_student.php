@@ -8,17 +8,19 @@ require_once '../config/config.php';
 
 // Check authentication
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     // Validate student ID
-    if (empty($_GET['id'])) {
+    if (empty($_POST['student_id'])) {
         throw new Exception('Student ID is required');
     }
     
-    $student_id = (int)$_GET['id'];
+    $student_id = (int)$_POST['student_id'];
     
     if ($student_id <= 0) {
         throw new Exception('Invalid student ID');
@@ -51,12 +53,12 @@ try {
     );
     
     // Redirect with success
-    header('Location: ../pages/students.php?success=Student deleted successfully');
+    header('Location: ' . buildPortalUrl('../pages/students.php', ['success' => 'Student deleted successfully']));
     exit;
     
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/students.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/students.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

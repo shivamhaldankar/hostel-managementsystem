@@ -10,6 +10,7 @@
  */
 
 class SecurityHelper {
+    private const RATE_LIMIT_SESSION_KEY = 'rate_limits';
     
     /**
      * Hash password using bcrypt
@@ -183,6 +184,101 @@ class SecurityHelper {
     public static function verifyCsrfToken($token) {
         return hash_equals($_SESSION['csrf_token'] ?? '', $token);
     }
+
+    /**
+     * Render hidden CSRF input for forms
+     *
+     * @param SessionManager $session
+     * @return string
+     */
+    public static function renderCsrfTokenField($session) {
+        return '<input type="hidden" name="csrf_token" value="' . self::sanitizeOutput($session->getCsrfToken()) . '">';
+    }
+
+    /**
+     * Ensure the current request is POST and carries a valid CSRF token
+     *
+     * @param SessionManager $session
+     * @return void
+     */
+    public static function requirePostAction($session) {
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+            throw new Exception('Invalid request method');
+        }
+
+        if (!defined('ENABLE_CSRF_PROTECTION') || ENABLE_CSRF_PROTECTION !== true) {
+            return;
+        }
+
+        $token = $_POST['csrf_token'] ?? '';
+        if (!$session->verifyCsrfToken($token)) {
+            throw new Exception('Security token validation failed. Please retry the action.');
+        }
+    }
+
+    /**
+     * Guard against repeated authentication attempts
+     *
+     * @param string $scope
+     * @param string $identifier
+     * @return void
+     */
+    public static function enforceRateLimit($scope, $identifier) {
+        $record = self::getRateLimitRecord($scope, $identifier);
+        $now = time();
+
+        if (($record['locked_until'] ?? 0) > $now) {
+            $retry_after = (int)ceil((($record['locked_until'] ?? $now) - $now) / 60);
+            throw new Exception('Too many sign-in attempts. Try again in ' . max($retry_after, 1) . ' minute(s).');
+        }
+    }
+
+    /**
+     * Record a failed authentication attempt
+     *
+     * @param string $scope
+     * @param string $identifier
+     * @return void
+     */
+    public static function registerRateLimitFailure($scope, $identifier) {
+        $key = self::buildRateLimitKey($scope, $identifier);
+        $now = time();
+        $window_started_at = $now;
+        $attempts = 1;
+        $locked_until = 0;
+
+        if (!isset($_SESSION[self::RATE_LIMIT_SESSION_KEY])) {
+            $_SESSION[self::RATE_LIMIT_SESSION_KEY] = [];
+        }
+
+        $existing = $_SESSION[self::RATE_LIMIT_SESSION_KEY][$key] ?? null;
+        if (is_array($existing) && ($now - (int)($existing['window_started_at'] ?? 0)) <= LOGIN_ATTEMPT_WINDOW) {
+            $window_started_at = (int)$existing['window_started_at'];
+            $attempts = (int)($existing['attempts'] ?? 0) + 1;
+        }
+
+        if ($attempts >= LOGIN_MAX_ATTEMPTS) {
+            $locked_until = $now + LOGIN_LOCKOUT_SECONDS;
+        }
+
+        $_SESSION[self::RATE_LIMIT_SESSION_KEY][$key] = [
+            'attempts' => $attempts,
+            'window_started_at' => $window_started_at,
+            'locked_until' => $locked_until
+        ];
+    }
+
+    /**
+     * Clear authentication rate-limit state after a successful login
+     *
+     * @param string $scope
+     * @param string $identifier
+     * @return void
+     */
+    public static function clearRateLimit($scope, $identifier) {
+        $key = self::buildRateLimitKey($scope, $identifier);
+        unset($_SESSION[self::RATE_LIMIT_SESSION_KEY][$key]);
+    }
     
     /**
      * Validate file upload
@@ -256,6 +352,42 @@ class SecurityHelper {
             error_log('Audit log error: ' . $e->getMessage());
             return false;
         }
+    }
+
+    /**
+     * Build a stable rate-limit key using scope, client IP, and identifier
+     *
+     * @param string $scope
+     * @param string $identifier
+     * @return string
+     */
+    private static function buildRateLimitKey($scope, $identifier) {
+        $ip_address = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+        return strtolower(trim($scope)) . ':' . hash('sha256', strtolower(trim($identifier)) . '|' . $ip_address);
+    }
+
+    /**
+     * Read the current rate-limit state for a scope/identifier pair
+     *
+     * @param string $scope
+     * @param string $identifier
+     * @return array
+     */
+    private static function getRateLimitRecord($scope, $identifier) {
+        $key = self::buildRateLimitKey($scope, $identifier);
+        $record = $_SESSION[self::RATE_LIMIT_SESSION_KEY][$key] ?? [];
+
+        if (!is_array($record)) {
+            return [];
+        }
+
+        $now = time();
+        if (($record['locked_until'] ?? 0) <= $now && ($now - (int)($record['window_started_at'] ?? 0)) > LOGIN_ATTEMPT_WINDOW) {
+            unset($_SESSION[self::RATE_LIMIT_SESSION_KEY][$key]);
+            return [];
+        }
+
+        return $record;
     }
 }
 ?>

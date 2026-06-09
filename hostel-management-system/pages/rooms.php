@@ -10,12 +10,12 @@ $page_title = 'Rooms Management';
 
 // Check authentication and authorization
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
 if (!$session->hasRole('admin')) {
-    header('Location: dashboard.php');
+    header('Location: ' . buildPortalUrl('dashboard.php'));
     exit;
 }
 
@@ -103,9 +103,14 @@ include '../includes/header.php';
                                     <a href="#editRoomModal<?php echo (int)$room['room_id']; ?>" class="btn btn-sm btn-primary" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    <a href="../actions/delete_room.php?id=<?php echo (int)$room['room_id']; ?>" class="btn btn-sm btn-danger" title="Delete" onclick="return confirm('Delete this room? This only works if the room has no allocation history.');">
-                                        <i class="fas fa-trash"></i>
-                                    </a>
+                                    <form method="POST" action="../actions/delete_room.php" class="d-inline" onsubmit="return confirm('Delete this room? This only works if the room has no allocation history.');">
+                                        <?php echo renderPortalField(); ?>
+                                        <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
+                                        <input type="hidden" name="room_id" value="<?php echo (int)$room['room_id']; ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                             <?php endforeach; ?>
@@ -125,6 +130,8 @@ include '../includes/header.php';
                 <h2>Edit Room</h2>
 
                 <form method="POST" action="../actions/update_room.php" class="form">
+                    <?php echo renderPortalField(); ?>
+                    <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                     <input type="hidden" name="room_id" value="<?php echo (int)$room['room_id']; ?>">
 
                     <div class="form-group">
@@ -203,6 +210,8 @@ include '../includes/header.php';
             <h2>Add New Room</h2>
             
             <form method="POST" action="../actions/add_room.php" class="form">
+                <?php echo renderPortalField(); ?>
+                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                 <div class="form-group">
                     <label>Room Number</label>
                     <input type="text" name="room_number" class="form-control" required>

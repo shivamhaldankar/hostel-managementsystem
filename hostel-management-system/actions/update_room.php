@@ -7,11 +7,13 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     $required_fields = ['room_id', 'room_number', 'floor_number', 'room_type', 'capacity', 'rent_amount', 'status'];
 
     foreach ($required_fields as $field) {
@@ -101,12 +103,12 @@ try {
         $_POST
     );
 
-    header('Location: ../pages/rooms.php?success=Room updated successfully');
+    header('Location: ' . buildPortalUrl('../pages/rooms.php', ['success' => 'Room updated successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
     $room_id = isset($room_id) ? (int)$room_id : 0;
-    header("Location: ../pages/rooms.php?error={$error}&edit_room={$room_id}");
+    header('Location: ' . buildPortalUrl('../pages/rooms.php', ['error' => $e->getMessage(), 'edit_room' => $room_id]));
     exit;
 }
 ?>

@@ -7,11 +7,13 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('student')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     if (empty($_POST['payment_id'])) {
         throw new Exception('Payment is required');
     }
@@ -90,11 +92,11 @@ try {
         throw new Exception('Failed to save payment proof');
     }
 
-    header('Location: ../pages/payments.php?success=Payment proof uploaded successfully');
+    header('Location: ' . buildPortalUrl('../pages/payments.php', ['success' => 'Payment proof uploaded successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/payments.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/payments.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

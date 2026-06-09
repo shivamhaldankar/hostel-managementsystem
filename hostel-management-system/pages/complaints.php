@@ -10,7 +10,7 @@ $page_title = 'Complaints';
 $is_student = $session->hasRole('student');
 
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
@@ -201,6 +201,8 @@ include '../includes/header.php';
                     </p>
 
                     <form method="POST" action="../actions/add_complaint.php" class="form">
+                        <?php echo renderPortalField(); ?>
+                        <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                         <div class="row">
                             <div class="col">
                                 <div class="form-group">
@@ -313,6 +315,8 @@ include '../includes/header.php';
                                     <?php if ($session->hasRole('admin') && !$is_student): ?>
                                         <td>
                                             <form method="POST" action="../actions/update_complaint_status.php" class="form">
+                                                <?php echo renderPortalField(); ?>
+                                                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                                                 <input type="hidden" name="complaint_id" value="<?php echo (int)$complaint['complaint_id']; ?>">
                                                 <div class="form-group mb-1">
                                                     <select name="status" class="form-select" required>

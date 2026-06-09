@@ -7,16 +7,18 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
-    if (empty($_GET['id'])) {
+    SecurityHelper::requirePostAction($session);
+
+    if (empty($_POST['allocation_id'])) {
         throw new Exception('Allocation ID is required');
     }
 
-    $allocation_id = (int)$_GET['id'];
+    $allocation_id = (int)$_POST['allocation_id'];
 
     if ($allocation_id <= 0) {
         throw new Exception('Invalid allocation ID');
@@ -100,11 +102,11 @@ try {
         throw $e;
     }
 
-    header('Location: ../pages/allocations.php?success=Student checked out successfully');
+    header('Location: ' . buildPortalUrl('../pages/allocations.php', ['success' => 'Student checked out successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/allocations.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/allocations.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

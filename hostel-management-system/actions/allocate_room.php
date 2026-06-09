@@ -8,11 +8,13 @@ require_once '../config/config.php';
 
 // Check authentication
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     // Validate required fields
     if (empty($_POST['student_id']) || empty($_POST['room_id']) || empty($_POST['allocation_date']) || empty($_POST['monthly_rent'])) {
         throw new Exception('All fields are required');
@@ -93,7 +95,7 @@ try {
         $db->commit();
         
         // Redirect with success
-        header('Location: ../pages/allocations.php?success=Room allocated successfully');
+        header('Location: ' . buildPortalUrl('../pages/allocations.php', ['success' => 'Room allocated successfully']));
         exit;
         
     } catch (Exception $e) {
@@ -103,7 +105,7 @@ try {
     
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/allocations.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/allocations.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

@@ -9,12 +9,12 @@ require_once '../config/config.php';
 $page_title = 'My Room';
 
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
 if (!$session->hasRole('student')) {
-    header('Location: dashboard.php');
+    header('Location: ' . buildPortalUrl('dashboard.php'));
     exit;
 }
 

@@ -6,9 +6,9 @@
 
 require_once '../config/config.php';
 
-// Check if already logged in
-if (isset($_SESSION['user_id'])) {
-    header('Location: dashboard.php');
+// Check if already logged in for this portal
+if ($session->validateSession()) {
+    header('Location: ' . buildPortalUrl('dashboard.php'));
     exit;
 }
 
@@ -39,11 +39,13 @@ $page_title = 'Login';
             ?>
             
             <div class="login-role-switch">
-                <a href="login.php" class="active">Staff/Admin</a>
-                <a href="student-login.php">Student</a>
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('login.php', ['portal' => 'admin'])); ?>" class="active">Staff/Admin</a>
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('student-login.php', ['portal' => 'student'])); ?>">Student</a>
             </div>
 
             <form method="POST" action="../actions/login_process.php" class="login-form">
+                <?php echo renderPortalField(); ?>
+                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                 <div class="form-group">
                     <label for="login">Email Address</label>
                     <input 
@@ -83,12 +85,12 @@ $page_title = 'Login';
             <hr style="margin: 1.5rem 0;">
             
             <p style="text-align: center; color: var(--dark-gray); font-size: 0.9rem;">
-                <strong>Staff Demo Credentials:</strong><br>
-                Email: admin@hostel.com<br>
-                Password: Admin@123<br><br>
+                <strong>Initial staff/admin setup:</strong><br>
+                The seeded admin account uses the configured default email.<br>
+                Change that password immediately after first sign-in.<br><br>
                 <strong>Student Accounts:</strong><br>
                 New students should use the dedicated<br>
-                <a href="student-login.php">Student Sign In page</a>
+                <a href="<?php echo SecurityHelper::sanitizeOutput(buildPortalUrl('student-login.php', ['portal' => 'student'])); ?>">Student Sign In page</a>
             </p>
         </div>
     </div>

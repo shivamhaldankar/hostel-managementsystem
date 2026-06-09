@@ -10,7 +10,7 @@ $page_title = 'Room Change Requests';
 $is_student = $session->hasRole('student');
 
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
@@ -155,6 +155,8 @@ include '../includes/header.php';
                     </p>
 
                     <form method="POST" action="../actions/add_room_change_request.php" class="form">
+                        <?php echo renderPortalField(); ?>
+                        <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                         <div class="form-group">
                             <label>Preferred Room Type</label>
                             <select name="preferred_room_type" class="form-select">
@@ -233,6 +235,8 @@ include '../includes/header.php';
                                     <?php if (!$is_student): ?>
                                         <td>
                                             <form method="POST" action="../actions/update_room_change_request.php" class="form">
+                                                <?php echo renderPortalField(); ?>
+                                                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                                                 <input type="hidden" name="request_id" value="<?php echo (int)$request['request_id']; ?>">
                                                 <div class="form-group mb-1">
                                                     <select name="status" class="form-select" required>

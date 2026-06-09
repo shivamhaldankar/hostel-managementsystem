@@ -10,12 +10,12 @@ $page_title = 'Room Allocations';
 
 // Check authentication and authorization
 if (!$session->validateSession()) {
-    header('Location: login.php');
+    header('Location: ' . buildPortalUrl(portalLoginPage()));
     exit;
 }
 
 if (!$session->hasRole('admin')) {
-    header('Location: dashboard.php');
+    header('Location: ' . buildPortalUrl('dashboard.php'));
     exit;
 }
 
@@ -105,9 +105,14 @@ include '../includes/header.php';
                                     </span>
                                 </td>
                                 <td>
-                                    <a href="../actions/checkout_allocation.php?id=<?php echo (int)$allocation['allocation_id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Checkout student from this room?')">
-                                        <i class="fas fa-sign-out-alt"></i>
-                                    </a>
+                                    <form method="POST" action="../actions/checkout_allocation.php" class="d-inline" onsubmit="return confirm('Checkout student from this room?')">
+                                        <?php echo renderPortalField(); ?>
+                                        <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
+                                        <input type="hidden" name="allocation_id" value="<?php echo (int)$allocation['allocation_id']; ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                             <?php endforeach; ?>
@@ -126,6 +131,8 @@ include '../includes/header.php';
             <h2>Allocate Room to Student</h2>
             
             <form method="POST" action="../actions/allocate_room.php" class="form">
+                <?php echo renderPortalField(); ?>
+                <?php echo SecurityHelper::renderCsrfTokenField($session); ?>
                 <div class="form-group">
                     <label>Select Student</label>
                     <select name="student_id" class="form-select" required>

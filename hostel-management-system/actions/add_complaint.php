@@ -7,11 +7,13 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession()) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     if (!$session->hasRole('student')) {
         throw new Exception('Only students can submit complaints');
     }
@@ -104,11 +106,11 @@ try {
         ]
     );
 
-    header('Location: ../pages/complaints.php?success=Complaint registered successfully');
+    header('Location: ' . buildPortalUrl('../pages/complaints.php', ['success' => 'Complaint registered successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/complaints.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/complaints.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

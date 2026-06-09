@@ -7,11 +7,13 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     $required_fields = ['student_id', 'registration_number', 'first_name', 'last_name', 'email', 'phone', 'course', 'academic_year', 'date_of_birth', 'is_active'];
 
     foreach ($required_fields as $field) {
@@ -101,12 +103,12 @@ try {
         $_POST
     );
 
-    header('Location: ../pages/students.php?success=Student updated successfully');
+    header('Location: ' . buildPortalUrl('../pages/students.php', ['success' => 'Student updated successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
     $student_id = isset($student_id) ? (int)$student_id : 0;
-    header("Location: ../pages/students.php?error={$error}&edit_student={$student_id}");
+    header('Location: ' . buildPortalUrl('../pages/students.php', ['error' => $e->getMessage(), 'edit_student' => $student_id]));
     exit;
 }
 ?>

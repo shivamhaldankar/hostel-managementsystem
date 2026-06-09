@@ -21,6 +21,6 @@ if ($session->validateSession()) {
 $session->destroySession();
 
 // Redirect to login
-header('Location: login.php?success=Logged out successfully');
+header('Location: ' . buildPortalUrl(portalLoginPage(), ['success' => 'Logged out successfully']));
 exit;
 ?>

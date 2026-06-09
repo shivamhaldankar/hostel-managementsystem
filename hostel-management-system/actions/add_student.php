@@ -8,11 +8,13 @@ require_once '../config/config.php';
 
 // Check authentication
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
+    SecurityHelper::requirePostAction($session);
+
     // Validate required fields
     $required_fields = ['registration_number', 'first_name', 'last_name', 'email', 'phone', 'course', 'academic_year', 'date_of_birth'];
     
@@ -97,12 +99,12 @@ try {
     
     // Redirect with success
     $success = urlencode('Student created successfully. Initial password is registration number + @123');
-    header("Location: ../pages/students.php?success={$success}");
+    header('Location: ' . buildPortalUrl('../pages/students.php', ['success' => urldecode($success)]));
     exit;
     
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/students.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/students.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

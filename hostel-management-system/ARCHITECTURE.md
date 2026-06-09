@@ -34,6 +34,7 @@ This is a server-rendered PHP application with a simple page/action split.
 - Regenerates session IDs on login
 - Tracks `user_id`, `email`, `full_name`, `role`, and `auth_type`
 - Validates session timeout, IP address, and user agent
+- Supports exact-role checks and explicit multi-role checks
 
 ### `config/SecurityHelper.php`
 
@@ -41,6 +42,8 @@ This is a server-rendered PHP application with a simple page/action split.
 - Basic input sanitization helpers
 - Output encoding helpers
 - Audit log helper
+- CSRF request validation helper
+- Login throttling helper for repeated sign-in failures
 
 ## Authentication architecture
 
@@ -77,6 +80,8 @@ This is a server-rendered PHP application with a simple page/action split.
 - Complaint register is available
 - Payment history is available
 - Room change request desk is available
+- Reports are available
+- Student, room, and allocation management remain admin-only
 
 ### Student
 
@@ -96,9 +101,15 @@ This is a server-rendered PHP application with a simple page/action split.
 - `room_change_requests` links students to their current room and reviewer
 - `audit_logs` tracks system events for user-based operations
 
+## Reliability and recovery
+
+- Room allocation and checkout use transactions for occupancy consistency
+- State-changing forms now use CSRF tokens
+- Login endpoints use throttling to slow repeated credential attacks
+- Database recovery scripts are documented in `RECOVERY.md`
+
 ## Known architectural gaps
 
-- Password change flow is not implemented
-- CSRF token generation exists, but form validation is not enforced everywhere
 - `APP_ENV` handling is simple and still development-oriented
 - Student payments are intentionally read-only; staff/admin own payment creation and status updates
+- Full password reset and MFA flows are not implemented

@@ -7,16 +7,18 @@
 require_once '../config/config.php';
 
 if (!$session->validateSession() || !$session->hasRole('admin')) {
-    header('Location: ../pages/login.php');
+    header('Location: ' . buildPortalUrl('../pages/' . portalLoginPage()));
     exit;
 }
 
 try {
-    if (empty($_GET['id'])) {
+    SecurityHelper::requirePostAction($session);
+
+    if (empty($_POST['room_id'])) {
         throw new Exception('Room ID is required');
     }
 
-    $room_id = (int)$_GET['id'];
+    $room_id = (int)$_POST['room_id'];
 
     if ($room_id <= 0) {
         throw new Exception('Invalid room ID');
@@ -70,11 +72,11 @@ try {
         null
     );
 
-    header('Location: ../pages/rooms.php?success=Room deleted successfully');
+    header('Location: ' . buildPortalUrl('../pages/rooms.php', ['success' => 'Room deleted successfully']));
     exit;
 } catch (Exception $e) {
     $error = urlencode($e->getMessage());
-    header("Location: ../pages/rooms.php?error={$error}");
+    header('Location: ' . buildPortalUrl('../pages/rooms.php', ['error' => $e->getMessage()]));
     exit;
 }
 ?>

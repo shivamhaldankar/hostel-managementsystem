@@ -14,7 +14,11 @@ Server-rendered PHP/MySQL application for managing hostel operations: students, 
 - Student complaint submission and tracking
 - Student room details page
 - Student room-change request workflow
+- Report generation for occupancy, payments, complaints, and audit logs
 - Audit logging for core actions
+- CSRF protection on state-changing forms
+- Login throttling for staff/admin and student sign-in
+- Backup and restore scripts for database recovery
 
 ## Tech stack
 
@@ -39,6 +43,7 @@ Server-rendered PHP/MySQL application for managing hostel operations: students, 
 - Default seeded account:
   - Email: `admin@hostel.com`
   - Password: `Admin@123`
+  - First successful login now forces an immediate password change
 
 ### Students
 
@@ -85,6 +90,12 @@ If your database existed before room-change requests were added, also run:
 database/room_change_requests_migration.sql
 ```
 
+If your database existed before performance indexes were added, also run:
+
+```sql
+database/performance_indexes.sql
+```
+
 If your database existed before payment proof uploads were added, also run:
 
 ```sql
@@ -128,6 +139,7 @@ http://localhost/SOFTWARE/hostel-management-system/
 - `pages/my-room.php`: student room details page
 - `pages/room-change-requests.php`: student room-change requests and staff/admin review
 - `pages/profile.php`: basic profile page
+- `pages/reports.php`: report generation and audit log review for staff/admin users
 
 ## Project structure
 
@@ -153,15 +165,23 @@ hostel-management-system/
 
 ## Important limitations
 
-- Student password change flow is not implemented yet.
 - `maintenance_requests` exists in the schema, but no UI currently manages it.
 - `config/config.php` uses `display_errors = 1` and `APP_ENV = 'development'` by default.
 - Student payments are view-only; students can upload proof for existing payment records, but staff/admin create payment entries and change payment status.
 - Real UPI processing still depends on configuring a real hostel UPI ID in `config/config.php`.
+- Report export currently supports CSV output.
 
 ## Recommended next work
 
-1. Implement password change/reset flows.
-2. Add CSRF validation to every state-changing form.
+1. Implement password reset flows.
+2. Extend the same CSRF enforcement to any new state-changing forms added later.
 3. Add room-change request fulfillment workflow tied to allocation changes.
 4. Harden production configuration and hide detailed errors.
+
+## Recovery
+
+Backup and restore guidance is available in:
+
+```text
+RECOVERY.md
+```
